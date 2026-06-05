@@ -91,22 +91,51 @@
   .foot a{color:var(--grn);text-decoration:none}
   .tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
     color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 9px;margin-right:6px}
+
+  /* BRAND + CTA */
+  .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--sol);box-shadow:0 0 14px var(--sol)}
+  .brand .nm{font:800 15px/1 var(--mono);letter-spacing:-.01em;color:var(--ink)}
+  .brand .nm .fx{color:var(--sol)}
+  .brand .by{margin-left:auto;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .cta{display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font:800 15px/1 var(--sans);color:#05140e;background:linear-gradient(90deg,#27e0a0,#15b585);
+    border-radius:12px;padding:14px 22px;box-shadow:0 6px 24px rgba(39,224,160,.22);transition:transform .08s ease}
+  .cta:hover{transform:translateY(-1px)}
+  .cta .arr{font-size:18px;line-height:1}
+  .cta.ghost{color:var(--grn);background:none;border:1px solid var(--grn2);box-shadow:none}
+  .ctarow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+  .ctarow .micro{font-size:12px;color:var(--mute)}
+  .ctaband{text-align:center;background:linear-gradient(180deg,#0d1f17,#12141c);border-color:var(--grn2)}
+  .ctaband h3{font-size:clamp(22px,4vw,32px);margin:0 0 6px;letter-spacing:-.01em}
+  .ctaband h3 .grn{color:var(--grn)}
+  .ctaband p{color:var(--mute);font-size:14px;max-width:520px;margin:0 auto 18px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">The carry trade · honest edition</div>
-    <h1>Borrow <span class="red">expensive.</span><br>Earn <span class="grn">more.</span>*</h1>
-    <p class="sub">The <b>APR you pay</b> to borrow vs. the <b>APY this LST earned</b>.
-      When the rate you earn beats the rate you owe, the gap is yours. <br>
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="nm">Crypto<span class="fx">Fix</span></span>
+      <span class="by">Powered by stacsol.app</span>
+    </div>
+    <div class="eyebrow">The fix when your charts go red · honest edition</div>
+    <h1>Your chart went <span class="red">red.</span><br>Your bag went <span class="grn">up.</span>*</h1>
+    <p class="sub">CryptoFix is one trade told three honest ways: the carry that beats
+      <b>the APR you owe</b>, the <b>leveraged SOL</b> that can’t be liquidated, and the
+      <b>fix for a falling chart</b> — this LST earned more SOL <i>while SOL fell</i>. <br>
       <b>*Historically. Past performance is not a promise — read “How this wrecks you.”</b></p>
+    <div class="ctarow">
+      <a class="cta" href="https://stacsol.app">Get stacsol <span class="arr">→</span></a>
+      <span class="micro">Live redemption rate &amp; deposit at <b style="color:var(--grn)">stacsol.app</b></span>
+    </div>
   </header>
 
   <!-- THE SPREAD -->
   <section class="card">
-    <div class="label">The spread · annualized APR, like-for-like</div>
+    <div class="label">Frame 1 · vs the debt you’d owe — annualized APR, like-for-like</div>
     <div class="spread">
       <div>
         <div class="colhead red">What it costs to borrow <small>cost of capital, US typical APR</small></div>
@@ -142,7 +171,7 @@
 
   <!-- PROOF -->
   <section>
-    <div class="label" style="padding-left:4px">The proof it’s done its job: it beat SOL, in SOL, while SOL fell</div>
+    <div class="label" style="padding-left:4px">Frame 2 · the fix for a red chart — it beat SOL, in SOL, while SOL fell</div>
     <div class="proof">
       <div class="stat"><div class="big red">−23.6%</div><div class="cap">SOL / USD, same 18-day window. The market bled.</div></div>
       <div class="stat"><div class="big grn">+17.6%</div><div class="cap">LST redemption rate, in SOL. You ended with <b>more SOL</b> than a holder.</div></div>
@@ -153,7 +182,7 @@
 
   <!-- LEVERAGE WITHOUT LIQUIDATION -->
   <section class="card lev">
-    <div class="label">Leveraged SOL · without liquidation</div>
+    <div class="label">Frame 3 · leveraged SOL · without liquidation</div>
     <p class="sub" style="max-width:640px;margin:0 0 16px">
       Liquidation only exists to protect a lender from a <b>collateral price crash</b> — it fires when
       your collateral in <b>dollars</b> falls below your debt in <b>dollars</b>. The carry trade above
@@ -237,6 +266,17 @@
       loans, and a coin-flip against payday. But <b>you can lose your principal AND still owe the loan.</b>
       Never borrow money you can’t afford to lose. This is not financial advice, and nothing here
       promises future returns.
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="card ctaband">
+    <h3>Three frames. One token. <span class="grn">stacsol.</span></h3>
+    <p>Beat the debt you’d owe. Hold leveraged SOL that can’t be liquidated. Fix a red chart by
+      ending with more SOL than you started. All of it verifiable, live.</p>
+    <div class="ctarow" style="justify-content:center">
+      <a class="cta" href="https://stacsol.app">Deposit on stacsol.app <span class="arr">→</span></a>
+      <a class="cta ghost" href="https://stacsol.app/api/history">See the live rate</a>
     </div>
   </section>
 
