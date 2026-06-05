@@ -92,6 +92,14 @@
   .tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
     color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:5px 9px;margin-right:6px}
 
+  /* TOP NOTICE */
+  .notice{display:flex;align-items:flex-start;gap:10px;background:linear-gradient(90deg,#0d2a1f,#0e1017);
+    border:1px solid var(--grn2);border-radius:12px;padding:11px 14px;margin-bottom:22px;
+    font-size:12.5px;line-height:1.45;color:#d7e7df}
+  .notice .ico{flex:0 0 auto;font-size:14px;line-height:1.3}
+  .notice b{color:var(--grn)}
+  .notice a{color:var(--grn);text-decoration:none;border-bottom:1px solid var(--grn2)}
+
   /* BRAND + CTA */
   .brand{display:flex;align-items:center;gap:9px;margin-bottom:18px}
   .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--sol);box-shadow:0 0 14px var(--sol)}
@@ -114,6 +122,14 @@
 </head>
 <body>
 <div class="wrap">
+
+  <div class="notice">
+    <span class="ico">✅</span>
+    <span><b>Yes — these are all real numbers, pulled on-chain.</b> Every figure on this page is
+      reproducible from the live Solana redemption rate at
+      <a href="https://stacsol.app/api/history">stacsol.app/api/history</a> and CoinGecko SOL/USD.
+      Nothing here is illustrative or made up. Verify, don’t trust.</span>
+  </div>
 
   <header>
     <div class="brand">
