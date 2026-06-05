@@ -67,6 +67,26 @@
   .kill{margin-top:16px;border-top:1px dashed var(--red2);padding-top:14px;font-size:13px;color:#ffd0d4}
   .kill b{color:#fff}
 
+  /* LEVERAGE */
+  .lev{border-color:#2a2150;background:linear-gradient(180deg,#14102a,#12141c)}
+  .lev .label{color:var(--sol)}
+  .invariant{font:700 clamp(18px,3.4vw,26px)/1.3 var(--mono);text-align:center;
+    color:var(--ink);background:#0e1017;border:1px solid var(--line);border-radius:12px;
+    padding:18px 14px;margin:6px 0 4px}
+  .invariant .u{color:var(--sol)} .invariant .g{color:var(--grn)} .invariant .r{color:var(--red)}
+  .invariant small{display:block;font:500 12.5px/1.5 var(--sans);color:var(--mute);margin-top:10px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+  @media(max-width:620px){.two{grid-template-columns:1fr}}
+  .two .col h4{font:700 13px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+  .two .gone h4{color:var(--grn)} .two .keep h4{color:var(--amber)}
+  .two ul{margin:0;padding:0;list-style:none}
+  .two li{font-size:12.5px;color:#cdd3df;padding:7px 0;border-top:1px solid var(--line)}
+  .two li:first-child{border-top:0}
+  .two li b{color:var(--ink)}
+  .eq{font:600 13.5px/1.6 var(--mono);color:var(--mute);background:#0e1017;border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;margin-top:12px}
+  .eq b{color:var(--ink)} .eq .pos{color:var(--grn)} .eq .neg{color:var(--red)}
+
   .foot{margin-top:30px;font-size:11.5px;color:var(--mute);line-height:1.6}
   .foot a{color:var(--grn);text-decoration:none}
   .tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
@@ -128,6 +148,78 @@
       <div class="stat"><div class="big grn">+17.6%</div><div class="cap">LST redemption rate, in SOL. You ended with <b>more SOL</b> than a holder.</div></div>
       <div class="stat"><div class="big grn">1.00 → 2.17</div><div class="cap">SOL per token since the 1:1 launch. The token only knows one direction: up, in SOL.</div></div>
       <div class="stat"><div class="big grn">+69.6%</div><div class="cap">USD value of a launch deposit today — <b>despite</b> SOL down ~22%. <span style="color:var(--mute)">(since-launch est.)</span></div></div>
+    </div>
+  </section>
+
+  <!-- LEVERAGE WITHOUT LIQUIDATION -->
+  <section class="card lev">
+    <div class="label">Leveraged SOL · without liquidation</div>
+    <p class="sub" style="max-width:640px;margin:0 0 16px">
+      Liquidation only exists to protect a lender from a <b>collateral price crash</b> — it fires when
+      your collateral in <b>dollars</b> falls below your debt in <b>dollars</b>. The carry trade above
+      has exactly that flaw: debt in USD, yield in SOL. Stacsol hands you the tool to delete it.
+    </p>
+
+    <div class="invariant">
+      Health = <span class="g">(q · R)</span> ⁄ <span class="r">D</span>
+      <small>
+        <b>q</b> = stacsol held · <b>R</b> = redemption rate (SOL/LST, only ratchets <b>up</b>) ·
+        <b>D</b> = debt. Denominate <b>D in SOL</b>, not USD → both sides are in SOL →
+        <b style="color:var(--ink)">SOL/USD price drops out of solvency entirely.</b>
+        There is nothing left to liquidate against.
+      </small>
+    </div>
+
+    <div class="eq">
+      Health degrades only if debt grows faster than collateral — i.e. only if borrow rate
+      <b>b</b> &gt; staking yield <b>y</b>. Cap or prepay <b>b ≤ y</b> and the carry is
+      <span class="pos">always non-negative</span>: every epoch <b>R</b> steps up, the LTV
+      <span class="pos">improves on its own</span>, and the loan self-amortizes.
+      <span class="neg">Liquidation becomes mathematically impossible.</span>
+    </div>
+
+    <div style="font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:22px 0 12px">Two ways to ship it</div>
+    <div class="steps" style="grid-template-columns:repeat(2,1fr)">
+      <div class="step" style="text-align:left">
+        <div class="n">A</div>
+        <div class="t">Self-repaying loop</div>
+        <div class="d">Deposit stacsol, draw SOL up front. The redemption accrual is diverted to repay it.
+          Debt only ever shrinks → health only ever rises → <b style="color:var(--grn)">no liquidation is even definable.</b>
+          Leverage decays L → 1× as the loan retires itself.</div>
+      </div>
+      <div class="step" style="text-align:left">
+        <div class="n">B</div>
+        <div class="t">Capped-rate loop</div>
+        <div class="d">Loop stacsol ⇄ SOL borrow at fixed <b>b ≤ y</b> to a target <b>L</b>.
+          Net on equity <b style="color:var(--grn)">y<sub>eq</sub> = L·y − (L−1)·b</b>.
+          If the buffer ever thins it <b style="color:var(--amber)">auto-deleverages toward 1×</b> — a soft unwind, never a cliff.</div>
+      </div>
+    </div>
+    <div class="eq" style="margin-top:14px">
+      Worked, matured base (<b>y</b>=7%, <b>b</b>=5%, <b>L</b>=3×):
+      y<sub>eq</sub> = 3·7% − 2·5% = <span class="pos">+11%/yr</span> on equity, positive-carry, never liquidates.
+      &nbsp;·&nbsp; Stacsol <b>today</b> is already a fractional version of this: 1.00 → 2.17 SOL means each token
+      controls <b>2.17 SOL of exposure on 1 SOL of entry</b> — leverage <b>earned, not borrowed</b>, so no lender, no call.
+    </div>
+
+    <div class="two">
+      <div class="col gone">
+        <h4>✓ What no-liquidation removes</h4>
+        <ul>
+          <li>Price-based liquidation — <b>gone</b>, debt is SOL-denominated</li>
+          <li>Margin calls &amp; forced sells at the bottom</li>
+          <li>The “SOL &gt; 54% drawdown wipes you” failure mode</li>
+        </ul>
+      </div>
+      <div class="col keep">
+        <h4>⚠ What it does NOT remove</h4>
+        <ul>
+          <li><b>Slashing</b> — the one thing that can make R fall</li>
+          <li><b>Contract / oracle</b> risk on the loop &amp; lender</li>
+          <li><b>Carry inversion</b>: if b floats above y, exposure bleeds on the soft unwind</li>
+          <li><b>Yield compression</b> (~70× already) shrinks the cushion</li>
+        </ul>
+      </div>
     </div>
   </section>
 
